@@ -11,6 +11,6 @@ curl -X PATCH \
   -d '[ {
     "operation": "add",
     "field": "redirect_uri",
-    "value": "https://xui-unspec-service-pr-xx.service.core-compute-preview.internal/oauth2redirect"
+    "value": "https://xui-unspec-service-pr-REPLACE-ME-WITH-PR-NUMBER.service.core-compute-preview.internal/oauth2redirect"
     } ]'
 `​``
