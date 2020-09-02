@@ -4,6 +4,8 @@ If there is ever any issues with logging into PR env with user name / password n
 
 It can be added with the below script. Where proxy will need to be set as `export https_proxy=proxyout.reform.hmcts.net:8080`
 
+REMEMBER TO REPLACE THE PR NUMBER
+
 ```bash
 curl -X PATCH \
   https://idam-api.aat.platform.hmcts.net/testing-support/services/CCD \
