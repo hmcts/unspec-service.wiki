@@ -8,7 +8,7 @@ REMEMBER TO REPLACE THE PR NUMBER
 
 ```bash
 curl -X PATCH \
-  https://idam-api.aat.platform.hmcts.net/testing-support/services/CCD \
+  https://idam-api.aat.platform.hmcts.net/testing-support/services/XUI \
   -H 'Content-Type: application/json' \
   -d '[ {
     "operation": "add",
