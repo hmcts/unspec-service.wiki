@@ -52,7 +52,7 @@ k port-forward unspec-service-pr-${PR_NUMBER}-postgresql-0 -n unspec 9999:5432
 
 
 # Reset Wiremock mappings
-curl -X POST http://localhost:8765/__admin/mappings/reset
+```curl -X POST http://localhost:8765/__admin/mappings/reset```
 
 
 
