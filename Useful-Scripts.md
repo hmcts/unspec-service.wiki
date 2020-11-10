@@ -15,7 +15,8 @@ curl -X PATCH \
     "field": "redirect_uri",
     "value": "https://xui-unspec-service-pr-REPLACE-ME-WITH-PR-NUMBER.service.core-compute-preview.internal/oauth2redirect"
     } ]'
-`​``
+```
+
 
 
 # Get field names from json 
