@@ -35,3 +35,43 @@ jq -r '.[] | .ID' ${dir}/CaseField.json | while read args; do
 done
 
 ```
+
+
+
+# Connect to preview database
+1. Forward postgres pod to localhost:
+```bash
+k port-forward unspec-service-pr-${PR_NUMBER}-postgresql-0 -n unspec 9999:5432
+```
+2. Establish DB connection:
+* host: localhost
+* port: 9999
+* database: postgres
+* user/password: hmcts
+
+
+
+# Reset Wiremock mappings
+curl -X POST http://localhost:8765/__admin/mappings/reset
+
+
+
+# Remove stuck PR
+Run this script to remove all PR's resources and re-run the build on Jenkins afterwards.
+
+```bash
+#!/bin/bash
+
+PR_NUM=pr-${1}
+echo "Pull Request: " ${PR_NUM}
+helm list -n unspec | grep ${PR_NUM} | awk '{print $1}' | xargs helm uninstall -n unspec
+kubectl get deploy -n unspec | grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete deploy -n unspec
+kubectl get job -n unspec | grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete job -n unspec
+kubectl get statefulset -n unspec| grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete statefulset -n unspec
+kubectl get svc -n unspec| grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete svc -n unspec
+kubectl get po -n unspec| grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete po -n unspec
+kubectl get secret -n unspec| grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete secret -n unspec
+kubectl get PodDisruptionBudget -n unspec| grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete PodDisruptionBudget -n unspec
+kubectl get ing -n unspec| grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete ing -n unspec
+kubectl get configmaps -n unspec | grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete configmaps -n unspec
+```
