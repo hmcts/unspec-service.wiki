@@ -16,3 +16,20 @@ curl -X PATCH \
     "value": "https://xui-unspec-service-pr-REPLACE-ME-WITH-PR-NUMBER.service.core-compute-preview.internal/oauth2redirect"
     } ]'
 `​``
+
+# Get field names from json 
+
+Returns a list of field names to console
+
+```bash
+#!/usr/bin/env bash
+
+set -eu
+
+dir=$(dirname ${0})
+
+jq -r '.[] | .ID' ${dir}/CaseField.json | while read args; do
+  echo $args
+done
+
+```
