@@ -80,7 +80,9 @@ kubectl get configmaps -n unspec | grep ${PR_NUM} | awk '{print $1}' | xargs kub
 
 Run this sql query on data store to force es reindex of any current cases in data store.
 
+```
 update case_data
 set last_modified = NOW() + interval '2 minutes'
 where jurisdiction = 'CIVIL'
 and case_type_id = 'UNSPECIFIED_CLAIMS';
+```
