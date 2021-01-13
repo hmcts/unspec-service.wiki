@@ -1,4 +1,4 @@
-Welcome to the ucmc-service wiki!
+Welcome to the unspec-service wiki, a place to share common scripts and best practices with other team members.
 
 # Contents
 
