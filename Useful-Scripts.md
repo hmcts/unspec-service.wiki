@@ -75,3 +75,12 @@ kubectl get PodDisruptionBudget -n unspec| grep ${PR_NUM} | awk '{print $1}' | x
 kubectl get ing -n unspec| grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete ing -n unspec
 kubectl get configmaps -n unspec | grep ${PR_NUM} | awk '{print $1}' | xargs kubectl delete configmaps -n unspec
 ```
+
+# Force ES reindex in data store db
+
+Run this sql query on data store to force es reindex of any current cases in data store.
+
+update case_data
+set last_modified = NOW() + interval '2 minutes'
+where jurisdiction = 'CIVIL'
+and case_type_id = 'UNSPECIFIED_CLAIMS';
